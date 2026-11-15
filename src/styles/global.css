@@ -14,7 +14,7 @@
 
 :root {
   color-scheme: light dark;
-  /* The text column, padding included. Shared by the layout and footer. */
+  /* The text column, padding included. */
   --content-width: 43.75rem;
   --gutter: 1rem;
   --color-bg: light-dark(oklch(0.98 0 0), oklch(0.17 0 0));
