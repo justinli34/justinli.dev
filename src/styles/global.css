@@ -97,8 +97,10 @@ nav {
 :where(h1, h2, p, .posts) {
   margin: 0;
 }
-p {
-  text-wrap: pretty;
+@media (width >= 40rem) {
+  p {
+    text-wrap: pretty;
+  }
 }
 article :is(header + *, p + p) {
   margin-top: 1rem;
