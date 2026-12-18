@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import font from "@/assets/fonts/open-runde-400.woff2?url";
-import { SITE } from "@/consts";
+import { SITE } from "@/site";
 import "@/styles/global.css";
 
 type Props = { title?: string; description?: string; date?: string; noindex?: boolean };
@@ -49,16 +49,15 @@ const links = {
   </head>
   <body class:list={{ post: date }}>
     <header>
-      <Name class="name" transition:name="name" transition:animate="initial">{SITE.title}</Name>
+      <Name class="name">{SITE.title}</Name>
       {date ? (
         <a href="/">Back</a>
       ) : (
         <nav aria-label="Social links">
           {Object.entries(links).map(([label, href]) => (
-            <a href={href} target="_blank" rel="noopener noreferrer">
+            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in new tab)`}>
               {label}
               <span aria-hidden="true">↗</span>
-              <span class="sr-only">(opens in new tab)</span>
             </a>
           ))}
         </nav>

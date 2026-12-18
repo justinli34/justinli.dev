@@ -26,21 +26,27 @@ body {
   max-width: 39.75rem;
   margin: auto;
   padding: 2rem 1.5rem;
-  @media (width >= 40rem) {
-    padding: 4rem 2rem 2rem;
-  }
 }
 .mobile-home {
   display: none;
 }
+@media (width >= 40rem) {
+  body {
+    padding: 4rem 2rem 2rem;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  .name {
+    view-transition-name: name;
+  }
+}
 @media (width < 40rem) {
-  /* The mobile swap is instant, so skip capturing the page and name. */
-  :root,
-  body .name {
+  /* Skip capturing the page for instant mobile swaps. */
+  :root {
     view-transition-name: none;
   }
-  .posts,
-  .mobile-home {
+  :is(.posts, .mobile-home) {
     touch-action: manipulation;
   }
   .post > header {
@@ -51,13 +57,9 @@ body {
     justify-self: start;
     align-items: center;
     gap: 0.5rem;
-    text-decoration: none;
     /* Expand the tap target without moving the text. */
     padding-block: 0.625rem;
     margin-block: -0.625rem;
-  }
-  .mobile-home:not(:hover, :focus-visible) {
-    color: var(--muted);
   }
 }
 @media (width >= 68rem) {
@@ -83,24 +85,12 @@ nav {
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
 }
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
 :is(h1, .name) {
   font: inherit;
   font-size: 1.5rem;
 }
 :where(h1, h2, p, .posts) {
   margin: 0;
-}
-@media (width >= 40rem) {
-  p {
-    text-wrap: pretty;
-  }
 }
 article :is(header + *, p + p) {
   margin-top: 1rem;
@@ -117,11 +107,14 @@ a {
 a:not(:hover, :focus-visible) {
   text-decoration-color: var(--muted);
 }
-:is(header a, .posts a:not(:hover, :focus-visible)) {
+:is(header a, .mobile-home, .posts a:not(:hover, :focus-visible)) {
   text-decoration: none;
 }
-:is(time, header a:not(:hover, :focus-visible)) {
+time {
   display: block;
+}
+time,
+:is(header a, .mobile-home):not(:hover, :focus-visible) {
   color: var(--muted);
 }
 
@@ -130,7 +123,7 @@ a:not(:hover, :focus-visible) {
 ::view-transition-new(*) {
   animation-duration: 250ms;
   animation-timing-function: ease-in-out;
-  @media (width < 40rem) {
+  @media (width < 40rem), (prefers-reduced-motion: reduce) {
     animation: none;
   }
 }

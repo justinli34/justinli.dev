@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import type { InferGetStaticPropsType } from "astro";
 import MobileHomeLink from "@/components/MobileHomeLink.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getPosts } from "@/utils/posts";
+import { getPosts } from "@/site";
 
 export const getStaticPaths = async () =>
   (await getPosts()).map((post) => ({ params: { slug: post.entry.id }, props: post }));

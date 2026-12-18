@@ -1,20 +1,10 @@
 ---
-import { SITE } from "@/consts";
+import { SITE } from "@/site";
 ---
 
 <a class="mobile-home" href="/" aria-label={`Back to ${SITE.title}’s homepage`}>
-  <svg
-    aria-hidden="true"
-    width="18"
-    height="18"
-    viewBox="0 0 20 20"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.65"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  >
-    <path d="M17 10H3m6-6-6 6 6 6" />
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor">
+    <path d="M17 10H3m6-6-6 6 6 6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
   {SITE.title}
 </a>

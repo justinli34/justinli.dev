@@ -1,5 +1,5 @@
 const mobile = matchMedia("(width < 40rem)");
-let previous: { href: string; doc: Document } | undefined;
+let previous: Document | undefined;
 
 function prefetch(href: string, goingHome: boolean) {
   const { connection } = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
@@ -24,8 +24,8 @@ function prepareNavigation() {
   const goingHome = links[0].classList.contains("mobile-home");
 
   // Astro moves the destination's nodes into the live page. Keep one clean copy for the return trip.
-  const destination = lastPage?.href === href ? lastPage.doc : prefetch(href, goingHome);
-  previous = { href: location.href, doc: document.cloneNode(true) as Document };
+  const destination = lastPage?.URL === href ? lastPage : prefetch(href, goingHome);
+  previous = document.cloneNode(true) as Document;
   if (!destination) return;
 
   for (const link of links) link.dataset.astroPrefetch = "false";
