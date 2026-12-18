@@ -1,29 +1,23 @@
-import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
-type Post = CollectionEntry<"blog">;
-
-/* Newest first. Dates are YYYY-MM-DD, so they sort as strings. */
-export function sortPosts(posts: Post[]): Post[] {
-  return posts.toSorted((first, second) =>
-    second.data.date.localeCompare(first.data.date),
-  );
-}
-
-const MAX_DESCRIPTION = 160;
-
-/* The post's own description, or its first paragraph as plain text, cut at
-   a word boundary to fit a search snippet. */
-export function postDescription(post: Post): string {
-  if (post.data.description) return post.data.description;
-
-  const paragraph = (post.body ?? "").trim().split(/\n\s*\n/)[0] ?? "";
+function excerpt(body = "") {
+  const [paragraph] = body.trim().split(/\n\s*\n/, 1);
   const text = paragraph
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[*_`#>]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+  return text.length <= 160 ? text : `${text.slice(0, 159).replace(/ [^ ]*$/, "")}…`;
+}
 
-  if (text.length <= MAX_DESCRIPTION) return text;
-  const cut = text.slice(0, MAX_DESCRIPTION - 1);
-  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+export async function getPosts() {
+  const posts = await getCollection("blog");
+  posts.sort((a, b) => b.data.date.localeCompare(a.data.date));
+  return posts.map((entry) => {
+    const pubDate = new Date(entry.data.date);
+    const displayDate = pubDate.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+    const link = `/blog/${encodeURIComponent(entry.id)}/`;
+    const description = entry.data.description || excerpt(entry.body);
+    return { entry, ...entry.data, link, description, pubDate, displayDate };
+  });
 }

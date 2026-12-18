@@ -8,6 +8,7 @@
   "formatter": {
     "indentStyle": "space"
   },
+  "overrides": [{ "includes": ["src/**"], "formatter": { "lineWidth": 120 } }],
   "html": {
     "experimentalFullSupportEnabled": true,
     "formatter": {

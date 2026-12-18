@@ -1,52 +1,23 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
-import { SITE_TITLE } from "@/consts";
+import { render } from "astro:content";
+import type { InferGetStaticPropsType } from "astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { formatDate } from "@/utils/date";
-import { postDescription } from "@/utils/posts";
+import { getPosts } from "@/utils/posts";
 
-export async function getStaticPaths() {
-  return (await getCollection("blog")).map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
-}
+export const getStaticPaths = async () =>
+  (await getPosts()).map((post) => ({ params: { slug: post.entry.id }, props: post }));
 
-type Props = {
-  post: CollectionEntry<"blog">;
-};
-
-const { post } = Astro.props;
-const { Content } = await render(post);
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry, title, description, date, displayDate } = Astro.props;
+const { Content } = await render(entry);
 ---
 
-<BaseLayout
-  title={`${post.data.title} | ${SITE_TITLE}`}
-  description={postDescription(post)}
-  published={post.data.date}
-  sidebar
->
+<BaseLayout {title} {description} {date}>
   <article>
     <header>
-      <h1>{post.data.title}</h1>
-      <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+      <h1>{title}</h1>
+      <time datetime={date}>{displayDate}</time>
     </header>
-    <div>
-      <Content />
-    </div>
+    <Content />
   </article>
 </BaseLayout>
-
-<style>
-  article {
-    display: grid;
-    gap: 1rem;
-  }
-
-  /* Same spacing as the site header, so the date lines up with the Back link. */
-  header {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-</style>

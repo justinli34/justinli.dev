@@ -1,62 +1,24 @@
 ---
-import { getCollection } from "astro:content";
-
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { formatDate } from "@/utils/date";
-
-import { sortPosts } from "@/utils/posts";
-
-const posts = sortPosts(await getCollection("blog"));
+import { getPosts } from "@/utils/posts";
 ---
 
-<BaseLayout headerAsHeading>
+<BaseLayout>
   <section aria-label="About">
     <p>
-      Hi, I'm Justin, a fourth-year CS student at UBC interested in AI and
-      distributed systems. I've interned at Amazon, where I built an error
-      classification engine for accounting systems, and at Ciena, where I
-      developed AI agents for network observability. Outside of coding, I like
-      to make music, play tennis, and travel.
+      Hi, I'm Justin, a fourth-year CS student at UBC interested in AI and distributed systems. I've interned at Amazon,
+      where I built an error classification engine for accounting systems, and at Ciena, where I developed AI agents for
+      network observability. Outside of coding, I like to make music, play tennis, and travel.
     </p>
   </section>
-
-  <section class="posts" aria-label="Posts">
-    <ul>
-      {posts.map((post) => (
+  <section aria-label="Posts">
+    <ul class="posts">
+      {(await getPosts()).map(({ link, title, date, displayDate }) => (
         <li>
-          <a href={`/blog/${encodeURIComponent(post.id)}/`}>
-            {post.data.title}
-          </a>
-          <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+          <a href={link}>{title}</a>
+          <time datetime={date}>{displayDate}</time>
         </li>
       ))}
     </ul>
   </section>
 </BaseLayout>
-
-<style>
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .posts ul {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .posts li {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .posts a {
-    text-decoration-line: none;
-  }
-
-  .posts a:is(:hover, :focus-visible) {
-    text-decoration-line: underline;
-  }
-</style>
