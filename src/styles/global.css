@@ -25,9 +25,30 @@
 body {
   max-width: 39.75rem;
   margin: auto;
-  padding: 2rem 1rem;
+  padding: 2rem 1.5rem;
   @media (width >= 40rem) {
     padding: 4rem 2rem 2rem;
+  }
+}
+.mobile-home {
+  display: none;
+}
+@media (width < 40rem) {
+  .post > header {
+    display: none;
+  }
+  .mobile-home {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    /* Expand the tap target without moving the text. */
+    padding-block: 0.625rem;
+    margin-block: -0.625rem;
+  }
+  .mobile-home:not(:hover, :focus-visible) {
+    color: var(--muted);
   }
 }
 @media (width >= 68rem) {
