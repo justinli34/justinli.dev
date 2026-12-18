@@ -34,6 +34,15 @@ body {
   display: none;
 }
 @media (width < 40rem) {
+  /* The mobile swap is instant, so skip capturing the page and name. */
+  :root,
+  body .name {
+    view-transition-name: none;
+  }
+  .posts,
+  .mobile-home {
+    touch-action: manipulation;
+  }
   .post > header {
     display: none;
   }
